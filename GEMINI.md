@@ -2,6 +2,10 @@
 
 These instructions describe how to efficiently work in the Go programming language using the gopls MCP server.
 
+## Init a Go workspace
+
+If no go.mod is detected at startup, the gopls MCP will not start. After initializing the Go workspace, you need to restart the CLI for the gopls MCP to take effect.
+
 ## Detecting a Go workspace
 
 At the start of every session, you MUST use the `go_workspace` tool to learn about the Go workspace. The rest of these instructions apply whenever that tool indicates that the user is in a Go workspace.

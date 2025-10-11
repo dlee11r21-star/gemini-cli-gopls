@@ -1,6 +1,6 @@
 {
   "name": "gemini-cli-gopls",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect to gopls official mcp, help gemini to write correct and error-free Go code",
   "type": "module",
   "main": "gopls_connect.js",
@@ -8,8 +8,11 @@
     "build": "tsc"
   },
   "devDependencies": {
-    "typescript": "~5.4.5",
-    "@types/node": "^20.11.25"
+    "@types/node": "^20.11.25",
+    "typescript": "~5.4.5"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.25.76"
+  }
 }
