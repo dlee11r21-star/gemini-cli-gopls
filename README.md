@@ -1,5 +1,7 @@
 # Gopls Extension for Gemini CLI
 
+English | [简体中文](./README_zh.md)
+
 This extension integrates the [**official** MCP](https://tip.golang.org/gopls/features/mcp) of the Go language server (`gopls`) with Gemini CLI. It enables Gemini to understand, write, and modify Go code with greater precision by providing language-aware features directly within the CLI environment.
 
 ## Demo
@@ -9,6 +11,8 @@ To demonstrate its effectiveness, I performed the same code refactoring task in 
 When using the extension, Gemini CLI calls the `gopls` tool to obtain precise symbol relationships and runs diagnostics immediately after each file modification. This avoids having to deal with a large number of syntax errors all at once during the final compilation.
 
 Both the speed and accuracy of refactoring were significantly improved with the extension. For example, in the comparison case, Gemini missed updating some references to the refactored code when the extension was not used.
+
+![compare](https://github.com/user-attachments/assets/c3913176-afae-4b9e-af23-a29dbd3dda81)
 
 ## Installation
 
