@@ -10,6 +10,8 @@
 
 结果当然是好的:D(不然我做这插件干嘛)，使用此扩展进行重构的速度和准确性均有显著提升。例如，在该对比案例中，不使用扩展的情况下，Gemini 会遗漏对已重构代码的部分引用更新。
 
+![compare](https://github.com/user-attachments/assets/c3913176-afae-4b9e-af23-a29dbd3dda81)
+
 ## 安装
 
 使用以下 Gemini CLI 命令安装此扩展：
