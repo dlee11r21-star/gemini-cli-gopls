@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 jobs:
   release:
@@ -22,22 +23,20 @@ jobs:
       - name: Build extension
         run: npm run build
 
-      - name: Create release assets
+      - name: Package extension
         run: |
-          npm run package -- --platform=darwin --arch=arm64
-          npm run package -- --platform=darwin --arch=x64
-          npm run package -- --platform=linux --arch=arm64
-          npm run package -- --platform=linux --arch=x64
-          npm run package -- --platform=win32 --arch=arm64
-          npm run package -- --platform=win32 --arch=x64
+          mkdir package
+          cp -r dist package/
+          cp package.json package/
+          cp gemini-extension.json package/
+          cp README.md package/
+          cd package
+          npm install --omit=dev
+          cd ..
+          mkdir release
+          tar -czf release/gemini-cli-gopls.tar.gz -C package .
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          files: |
-            release/darwin.arm64.my-tool.tar.gz
-            release/darwin.x64.my-tool.tar.gz
-            release/linux.arm64.my-tool.tar.gz
-            release/linux.x64.my-tool.tar.gz
-            release/win32.arm64.my-tool.zip
-            release/win32.x64.my-tool.zip
+          files: release/gemini-cli-gopls.tar.gz
