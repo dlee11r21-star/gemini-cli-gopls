@@ -120,7 +120,7 @@ async function startEmptyMcp() {
     console.error('go.mod not found. Starting an empty MCP server.');
     const server = new McpServer({
         name: "gemini-cli-gopls",
-        version: "1.0.0",
+        version: "1.0.2",
         tools: []
     });
     const transport = new StdioServerTransport();
