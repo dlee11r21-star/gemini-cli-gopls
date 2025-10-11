@@ -3,6 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import * as os from 'os';
 function compareVersions(v1, v2) {
     const parts1 = v1.replace('v', '').split('.').map(Number);
     const parts2 = v2.replace('v', '').split('.').map(Number);
@@ -35,11 +36,12 @@ async function getGoplsVersion(goplsPath) {
 }
 async function installGopls() {
     return new Promise((resolve, reject) => {
-        if (!process.env.HOME) {
-            reject(new Error('HOME environment variable not set, cannot install gopls.'));
+        const homeDir = os.homedir();
+        if (!homeDir) {
+            reject(new Error('Home directory not found, cannot install gopls.'));
             return;
         }
-        const goBin = path.join(process.env.HOME, 'go', 'bin');
+        const goBin = path.join(homeDir, 'go', 'bin');
         const env = {
             ...process.env,
             GOTOOLCHAIN: 'auto',
@@ -60,8 +62,9 @@ async function installGopls() {
 }
 async function checkGoplsVersion() {
     const goplsPaths = ['gopls'];
-    if (process.env.HOME) {
-        goplsPaths.push(path.join(process.env.HOME, 'go', 'bin', 'gopls'));
+    const homeDir = os.homedir();
+    if (homeDir) {
+        goplsPaths.push(path.join(homeDir, 'go', 'bin', 'gopls'));
     }
     for (const goplsPath of goplsPaths) {
         const version = await getGoplsVersion(goplsPath);
@@ -72,10 +75,10 @@ async function checkGoplsVersion() {
     }
     console.error('No supported gopls found. Trying to install it...');
     await installGopls();
-    if (!process.env.HOME) {
-        throw new Error('HOME environment variable not set, cannot find installed gopls.');
+    if (!homeDir) {
+        throw new Error('Home directory not found, cannot find installed gopls.');
     }
-    const goplsPath = path.join(process.env.HOME, 'go', 'bin', 'gopls');
+    const goplsPath = path.join(homeDir, 'go', 'bin', 'gopls');
     const version = await getGoplsVersion(goplsPath);
     if (version && compareVersions(version, '0.20.0') >= 0) {
         console.error(`Found supported gopls version v${version} at ${goplsPath}.`);
